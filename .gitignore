@@ -31,6 +31,12 @@ Desktop.ini
 *.mobileprovision
 
 # ============================================================
+# Godot export output (core/export_presets.cfg's export_path resolves
+# here — one level up from core/, see tools/build/justfile)
+# ============================================================
+/exports/
+
+# ============================================================
 # Docs build output
 # ============================================================
 docs/site/

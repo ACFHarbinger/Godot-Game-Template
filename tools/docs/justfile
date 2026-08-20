@@ -1,0 +1,13 @@
+# tools/docs/justfile — documentation housekeeping.
+#
+# No static-site build is wired up in this template (the Unreal-Game-Template
+# sibling ships a full mkdocs/Vue docs site — deliberately left out here,
+# see .agent/cache/scaffold_build_report.md). This module exists so future
+# recipes (link-check, a docs build) have a home without root-justfile churn.
+
+set shell := ["bash", "-c"]
+set unstable := true
+set working-directory := '../..'
+
+link-check:
+    lychee --verbose --no-progress --include-verbatim '**/*.md'

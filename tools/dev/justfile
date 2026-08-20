@@ -1,0 +1,21 @@
+# tools/dev/justfile — one-time and periodic dev-environment maintenance.
+
+set shell := ["bash", "-c"]
+set unstable := true
+set working-directory := '../..'
+
+setup:
+    pip install "gdtoolkit==4.*" pre-commit
+    pre-commit install
+    bash git/hooks/install.sh
+    @echo "Run 'just build::import' next to headlessly import assets."
+
+update:
+    pre-commit autoupdate
+
+pre-commit:
+    pre-commit run --all-files
+
+# Remove engine-regenerated / build directories
+clean:
+    rm -rf core/.godot core/build core/bin/*.so core/bin/*.dll core/bin/*.dylib exports

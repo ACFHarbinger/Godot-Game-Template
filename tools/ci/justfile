@@ -1,0 +1,36 @@
+# tools/ci/justfile — recipes mirrored by the CI workflows (.github, .gitea,
+# .forgejo, .gitlab) — kept here so the exact same commands can be run
+# locally before pushing.
+
+set shell := ["bash", "-c"]
+set unstable := true
+set working-directory := '../..'
+
+cyan := '\033[0;36m'
+green := '\033[0;32m'
+reset := '\033[0m'
+
+# Everything CI's "lint" job runs
+lint:
+    @echo -e "{{cyan}}Running lint: gdformat/gdlint + markdown link check...{{reset}}"
+    just validation::gdscript
+    just docs::link-check
+
+# Everything CI's "build-and-test" job runs
+build-and-test:
+    @echo -e "{{cyan}}Running build-and-test: import, cpp, run, gdscript+cpp tests...{{reset}}"
+    just build::import
+    just build::cpp
+    just build::run
+    just test::gdscript
+    just test::cpp
+
+# Full local PR gate, in order
+pr-gate: lint build-and-test
+    @echo -e "{{green}}✓ PR gate passed.{{reset}}"
+
+# Sync docs/moon/ROADMAP.md + docs/moon/CHANGELOG.md deltas to the Project
+# board (invoked by the agent_sync/agent-sync CI workflows)
+sync-backlog:
+    @echo -e "{{cyan}}Syncing backlog to Project board...{{reset}}"
+    uv run --with requests python -m git.scripts.sync_backlog

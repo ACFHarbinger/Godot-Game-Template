@@ -1,0 +1,30 @@
+# tools/validation/justfile — GDScript (and optional C++) lint/format.
+
+set shell := ["bash", "-c"]
+set unstable := true
+set working-directory := '../..'
+
+# Check GDScript formatting + lint (fails non-zero on any violation)
+gdscript:
+    gdformat --check core/
+    gdlint core/
+
+# Auto-fix GDScript formatting (does not fix lint findings — those need
+# manual attention, see gdlint's output)
+fix:
+    gdformat core/
+
+# Optional GDExtension C++ formatting check
+cpp:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [ ! -d core/src ]; then
+        echo "core/src/ not present — C++ validation skipped."
+        exit 0
+    fi
+    find core/src -name '*.h' -o -name '*.cpp' | xargs -r clang-format --dry-run --Werror
+
+pre-commit:
+    pre-commit run --all-files
+
+all: gdscript cpp
