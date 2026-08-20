@@ -1,0 +1,18 @@
+coverage:
+  status:
+    project:
+      default:
+        # GDScript coverage (via GUT's built-in coverage report) is
+        # collected from the headless test job in CI — runs on standard
+        # GitHub-hosted runners since Godot's headless binary is small
+        # enough to vendor (see .devcontainer/Dockerfile). Target starts
+        # low — adjust once this project has a real baseline.
+        target: 30%
+    patch:
+      default:
+        target: 0%
+        threshold: 0%
+        base: auto
+
+# Avoid PR comment noise until coverage collection is wired into CI
+comment: false
