@@ -1,6 +1,55 @@
 # Scaffold Build Report — Godot-Game-Template
 
-Built 2026-08-20. Two attempts to delegate this build to the external `agy`
+## Follow-up pass — 2026-08-20 (later same day)
+
+Harbinger asked for four changes after the initial build and push:
+
+1. **Renamed `core/` → `game/`** in both this repo and Project-Mobile-Fortress,
+   for family-naming consistency. Updated every path reference found via a
+   grep sweep (`.agent/`, README, ARCHITECTURE.md, ROADMAP.md, CI across all
+   four forges, devcontainer, justfile + `tools/*/justfile`, `.gitignore`) —
+   left conceptual uses of the word "core" untouched (issue-template labels
+   like "Core: Gameplay", "open-core" licensing model, "core deliverable"
+   phase headings) since those don't name the directory. In PMF, also left
+   `mobile_fortress_core` binary/library naming and the `component:core`
+   GitHub label identifier alone — renaming the label would break existing
+   issue associations without a corresponding GitHub API rename, and the
+   binary name is a product-naming convention, not a path reference.
+2. **Added `game/src/schema/`** with a README explaining its purpose (save
+   format / level data schema definitions) — this mirrors a convention PMF
+   already has for real (`game/src/schema/simulation_state.fbs`), confirming
+   it's a genuinely reusable template addition, not a speculative one.
+3. **Removed the placeholder starter scene** (`game/scenes/main_menu.tscn`,
+   `game/scripts/ui/main_menu.gd`) added in the original build purely to
+   prove the scaffold ran end-to-end. Judgment call: left `run/main_scene`
+   unset in `project.godot` (documented inline, rather than pointing at
+   nothing) but **kept the `GameSession` autoload** — that's infrastructure
+   a real project will build on, not disposable starter content, so removing
+   it would have thrown away something useful for the sake of symmetry.
+4. **Added `docs/design/`** — genericized template versions of PMF's design
+   doc set (GDD, TDD, art bible, audio design doc, pitch deck, production
+   roadmap, QA test plan), same section structure as PMF's originals with
+   the Wōkòu-crisis-specific content replaced by `[bracketed placeholders]`
+   and instructional prose. Kept these substantially shorter than PMF's
+   versions (which run 100-350 lines each, full of PMF-specific math/mermaid
+   diagrams) — a template doc should read as a structural skeleton with
+   guidance on what to fill in, not a worked example dense enough to look
+   like content itself. Also added `CREDITS.md` at the repo root (license
+   attribution is a near-universal requirement once a project pulls in any
+   third-party asset or library) and `docs/design/README.md` indexing the
+   set. Did **not** add an input-map or save-format reference doc beyond
+   what `game/src/schema/README.md` and the TDD's §3 already cover — judged
+   that a third near-duplicate location for the same information would be
+   clutter, not value.
+
+None of these changes were pushed — commits are local only in both repos,
+per instruction; pushing is reserved for the orchestrator.
+
+---
+
+## Initial build — 2026-08-20
+
+Two attempts to delegate this build to the external `agy`
 CLI (Antigravity/Claude) both failed — the first hit `agy`'s default 5-minute
 print-mode timeout mid-research, the second ran to a clean exit but had
 written nothing to disk (stopped mid-research again). This build was done
