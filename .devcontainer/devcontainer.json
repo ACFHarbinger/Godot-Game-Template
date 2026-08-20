@@ -1,0 +1,38 @@
+{
+    "name": "Godot-Game-Template Dev Environment",
+    "build": {
+        "dockerfile": "Dockerfile",
+        "context": ".."
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "geequlim.godot-tools",
+                "ms-vscode.cpptools",
+                "ms-vscode.cmake-tools",
+                "twxs.cmake",
+                "xaver.clang-format",
+                "ms-azuretools.vscode-docker",
+                "redhat.vscode-yaml",
+                "davidanson.vscode-markdownlint",
+                "eamodio.gitlens"
+            ],
+            "settings": {
+                "editor.formatOnSave": true,
+                "C_Cpp.default.cppStandard": "c++20",
+                "C_Cpp.clang_format_style": "file",
+                "files.associations": {
+                    "*.gd": "gdscript",
+                    "*.tscn": "godot-scene",
+                    "*.tres": "godot-resource",
+                    "*.gdextension": "ini"
+                },
+                "[cpp]": {
+                    "editor.defaultFormatter": "xaver.clang-format"
+                }
+            }
+        }
+    },
+    "postCreateCommand": "pre-commit install || true",
+    "remoteUser": "vscode"
+}

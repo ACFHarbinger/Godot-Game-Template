@@ -1,0 +1,66 @@
+# Pre-commit hooks for Godot-Game-Template.
+#
+# Install once: pip install pre-commit && pre-commit install
+# Run manually: pre-commit run --all-files
+# Update hooks:  pre-commit autoupdate
+#
+# Gate philosophy (see .agent/AGENTS.md §7 AI Review & Severity Protocol):
+#   - Blocking: gdformat/gdlint, clang-format (if core/src/ exists), check-added-large-files, lychee
+#   - Advisory: ruff (git/ Python automation scripts only — the game itself has no Python)
+
+repos:
+  # ── General file hygiene ─────────────────────────────────────────────────
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: ^core/(scenes|assets)/
+      - id: end-of-file-fixer
+        exclude: ^core/(scenes|assets)/
+      - id: check-yaml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+
+  # ── GDScript: gdtoolkit (gdformat + gdlint) ──────────────────────────────
+  - repo: https://github.com/Scony/godot-gdscript-toolkit
+    rev: 4.3.3
+    hooks:
+      - id: gdlint
+      - id: gdformat
+
+  # ── Optional GDExtension C++ (core/src/): clang-format ───────────────────
+  - repo: local
+    hooks:
+      - id: clang-format
+        name: clang-format (core/src/ C++)
+        language: system
+        entry: bash -c 'clang-format --dry-run --Werror "$@"' --
+        files: ^core/src/.*\.(h|hpp|cpp|cc)$
+        pass_filenames: true
+
+  # ── Python: ruff (git/ automation scripts only) ───────────────────────────
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.5.0
+    hooks:
+      - id: ruff
+        args: [--fix, --exit-non-zero-on-fix]
+        files: ^git/.*\.py$
+      - id: ruff-format
+        files: ^git/.*\.py$
+
+  # ── Markdown: link checker ────────────────────────────────────────────────
+  - repo: https://github.com/lycheeverse/lychee
+    rev: lychee-v0.15.1
+    hooks:
+      - id: lychee
+        name: lychee (markdown link check)
+        args:
+          - --verbose
+          - --no-progress
+          - --include-verbatim
+        files: \.(md|markdown)$
+        pass_filenames: true
