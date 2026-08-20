@@ -20,7 +20,7 @@ Prove core movement/collision/AI logic on placeholder `ColorRect`/primitive scen
 
 | # | Item | Status | Effort | Rule/Workflow Link |
 | --- | --- | --- | --- | --- |
-| 0.1 | Placeholder scene with basic movement (`CharacterBody2D`/`3D`) | 🔄 `game/scenes/main_menu.tscn` + `GameSession` autoload scaffolded — no real gameplay scene yet | ~2d | [gdscript_gameplay.md](../../.agent/rules/gdscript_gameplay.md) |
+| 0.1 | Placeholder scene with basic movement (`CharacterBody2D`/`3D`) | ⬜ Not started — `GameSession` autoload scaffolded, no scene yet | ~2d | [gdscript_gameplay.md](../../.agent/rules/gdscript_gameplay.md) |
 | 0.2 | Collision layer/mask taxonomy defined | ⬜ Not started | ~1d | [physics_collision.md](../../.agent/rules/physics_collision.md) |
 | 0.3 | Debug visualization for core interactions | ⬜ Not started | ~1d | — |
 | 0.4 | Validate the prototype runs stably headlessly over an extended period | ⬜ Not started — blocked on 0.1–0.3 | ~1d | [testing_qa.md](../../.agent/rules/testing_qa.md) |

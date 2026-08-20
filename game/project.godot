@@ -12,7 +12,9 @@ config_version=5
 
 config/name="Godot Game Template"
 config/description="Minimal cross-platform Godot 4.x scaffold — replace this with your game's pitch."
-run/main_scene="res://scenes/main_menu.tscn"
+; run/main_scene intentionally unset: this template ships no starter scene
+; (see docs/design/ for what to build instead) -- set it once a real scene
+; exists, e.g. res://scenes/main_menu.tscn.
 config/features=PackedStringArray("4.3", "Forward Plus")
 config/icon="res://icon.svg"
 
