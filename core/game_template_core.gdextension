@@ -1,0 +1,19 @@
+[configuration]
+
+entry_symbol = "game_template_library_init"
+compatibility_minimum = 4.2
+
+[libraries]
+
+; Desktop — local cmake build (see BUILD_CPP.md). Optional: delete this file
+; and core/src/ entirely if your game never needs native code.
+linux.debug.x86_64 = "res://bin/libgame_template_core.linux.x86_64.so"
+linux.release.x86_64 = "res://bin/libgame_template_core.linux.x86_64.so"
+windows.debug.x86_64 = "res://bin/libgame_template_core.windows.x86_64.dll"
+windows.release.x86_64 = "res://bin/libgame_template_core.windows.x86_64.dll"
+macos.debug = "res://bin/libgame_template_core.macos.universal.dylib"
+macos.release = "res://bin/libgame_template_core.macos.universal.dylib"
+
+; Android/iOS mappings are added once platform binaries are built (see
+; EXPORT_MOBILE.md). Mobile exports use the pure-GDScript path until then —
+; that is the default and recommended setup for this template.

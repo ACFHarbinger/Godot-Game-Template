@@ -1,0 +1,22 @@
+# Godot 4
+.godot/
+*.translation
+*.app
+.mono/
+data_*/
+*.uid
+
+# C++ / GDExtension build trees (see BUILD_CPP.md) — the compiled binaries
+# under bin/ ARE committed for this template's own convenience; drop that
+# convention for a real project and build them in CI instead.
+build/
+cmake-build-*/
+_deps/
+vcpkg_installed/
+
+# Mobile export artifacts (export_presets.cfg IS committed — no secrets in it)
+exports/
+*.apk
+*.aab
+*.ipa
+*.xcarchive
