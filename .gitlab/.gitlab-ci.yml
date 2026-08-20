@@ -1,0 +1,65 @@
+# GitLab CI/CD Pipeline
+# Equivalent translation of the GitHub Actions workflows: agent_sync, ci (lint + build-and-test)
+
+stages:
+  - sync
+  - lint
+  - build
+
+# ==========================================
+# STAGE: SYNC (Agent Backlog Sync)
+# ==========================================
+agent-backlog-sync:
+  stage: sync
+  image: python:3.12
+  rules:
+    - if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
+      changes:
+        - "docs/moon/ROADMAP.md"
+        - "docs/moon/CHANGELOG.md"
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+  before_script:
+    - pip install uv
+    - uv sync
+  script:
+    - uv run python -c "import json,pathlib; json.loads(pathlib.Path('git/config/project_labels.json').read_text())"
+    - uv run python -c "import yaml,pathlib; yaml.safe_load(pathlib.Path('git/config/automation_rules.yaml').read_text())"
+    - uv run python -m git.scripts.sync_backlog --repo-owner ACFHarbinger --repo-name Godot-Game-Template --project-id "$PROJECT_ID"
+  variables:
+    GITHUB_TOKEN: $PROJECT_AUTOMATION_TOKEN
+
+# ==========================================
+# STAGE: LINT (gdformat/gdlint & markdown lint)
+# ==========================================
+lint:
+  stage: lint
+  image: python:3.12
+  script:
+    - pip install "gdtoolkit==4.*"
+    - gdformat --check core/ || (echo "Run 'just validation::fix' locally." && exit 1)
+    - gdlint core/
+    - curl -fsSL https://github.com/lycheeverse/lychee/releases/latest/download/lychee-x86_64-unknown-linux-gnu.tar.gz | tar xz
+    - ./lychee --verbose --no-progress --include-verbatim '**/*.md'
+
+# ==========================================
+# STAGE: BUILD (headless import, GDExtension build, GUT suite)
+# ==========================================
+# Godot's headless binary runs fine on shared GitLab runners (unlike
+# Unreal, no licensed engine install / self-hosted runner tag required).
+build-and-test:
+  stage: build
+  image: ubuntu:24.04
+  variables:
+    GODOT_VERSION_STABLE: "4.3-stable"
+  script:
+    - apt-get update && apt-get install -y curl unzip build-essential cmake ninja-build
+    - curl -sSL -o /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION_STABLE}/Godot_v${GODOT_VERSION_STABLE}_linux.x86_64.zip"
+    - unzip -q /tmp/godot.zip -d /opt/godot
+    - mv /opt/godot/Godot_v${GODOT_VERSION_STABLE}_linux.x86_64 /usr/local/bin/godot4
+    - chmod +x /usr/local/bin/godot4
+    - curl --proto '=https' --tlsv1.2 -sSf https://github.com/casey/just/releases/latest/download/just-installer.sh | bash -s -- --to /usr/local/bin
+    - just build::import
+    - just build::cpp
+    - just build::run
+    - just test::gdscript
+    - just test::cpp

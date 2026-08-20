@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION_STABLE: "4.3-stable"
+
+jobs:
+  # ── Lint: GDScript style + markdown links, no engine binary needed ──────
+  lint:
+    name: gdformat/gdlint & markdown lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install gdtoolkit
+        run: pip install "gdtoolkit==4.*"
+
+      - name: Check GDScript formatting/lint (core/)
+        run: |
+          gdformat --check core/ || (echo "Run 'just validation::fix' locally." && exit 1)
+          gdlint core/
+
+      - name: Check markdown links
+        uses: lycheeverse/lychee-action@v1
+        with:
+          args: --verbose --no-progress --include-verbatim '**/*.md'
+          fail: true
+
+  # ── Build & Test: Godot's headless binary runs fine on GitHub-hosted
+  #    runners (unlike Unreal, no licensed engine install required) ────────
+  build-and-test:
+    name: Headless import, GDExtension build, GUT suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install just
+        uses: extractions/setup-just@v2
+
+      - name: Install Godot headless
+        run: |
+          curl -sSL -o /tmp/godot.zip \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION_STABLE}/Godot_v${GODOT_VERSION_STABLE}_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d /opt/godot
+          sudo mv /opt/godot/Godot_v${GODOT_VERSION_STABLE}_linux.x86_64 /usr/local/bin/godot4
+          sudo chmod +x /usr/local/bin/godot4
+
+      - name: Headless asset import
+        run: just build::import
+
+      - name: Build optional GDExtension
+        run: just build::cpp
+
+      - name: Headless smoke run
+        run: just build::run
+
+      - name: GDScript test suite (GUT)
+        run: just test::gdscript
+
+      - name: Native C++ suite
+        run: just test::cpp

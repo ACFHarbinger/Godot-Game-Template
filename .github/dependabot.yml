@@ -1,0 +1,23 @@
+version: 2
+
+# Note: Godot itself and GDScript addons have no native Dependabot ecosystem
+# support and are therefore not tracked here — update the vendored Godot
+# version in .devcontainer/Dockerfile and CI workflows manually. The
+# godot-cpp FetchContent pin in core/CMakeLists.txt also needs a manual bump.
+
+updates:
+  # ── GitHub Actions workflow files ────────────────────────────────────────
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      github-actions-dependencies:
+        patterns:
+          - "*"
+
+  # ── Python (git/ automation scripts) ─────────────────────────────────────
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
