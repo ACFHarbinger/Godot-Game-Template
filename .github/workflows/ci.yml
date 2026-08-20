@@ -19,7 +19,7 @@ jobs:
     name: gdformat/gdlint & markdown lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install gdtoolkit
         run: pip install "gdtoolkit==4.*"
@@ -30,7 +30,7 @@ jobs:
           gdlint game/
 
       - name: Check markdown links
-        uses: lycheeverse/lychee-action@v1
+        uses: lycheeverse/lychee-action@v2
         with:
           args: --verbose --no-progress --include-verbatim '**/*.md'
           fail: true
@@ -41,10 +41,10 @@ jobs:
     name: Headless import, GDExtension build, GUT suite
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install just
-        uses: extractions/setup-just@v2
+        uses: extractions/setup-just@v4
 
       - name: Install Godot headless
         run: |
