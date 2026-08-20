@@ -34,8 +34,8 @@ Combines standard Godot project conventions with an "agentic" LLM-assisted dev f
 
 This is not a game — it is a **starting point for one**. Clone it, do a project-wide rename of `game_template`/`Godot Game Template` to your real project name, and you inherit:
 
-- A minimal, runnable Godot 4.3 project (`core/`) — a main-menu scene wired to a `GameSession` autoload, proving the scene tree/export pipeline works before you write a single line of real gameplay.
-- An optional GDExtension example (`core/src/cpp/`) proving the native-code boundary works, for the (most) projects that never need it to delete freely.
+- A minimal, runnable Godot 4.3 project (`game/`) — a main-menu scene wired to a `GameSession` autoload, proving the scene tree/export pipeline works before you write a single line of real gameplay.
+- An optional GDExtension example (`game/src/cpp/`) proving the native-code boundary works, for the (most) projects that never need it to delete freely.
 - An `.agent/` framework of prompts, rules, workflows, and skills so Claude/Gemini/Copilot-class coding assistants have consistent, enforced guardrails from commit one — tailored to GDScript/GDExtension conventions, not a generic engine-agnostic checklist.
 - Multi-forge CI (`.github/`, `.gitea/`, `.forgejo/`, `.gitlab/`) that actually runs on stock hosted runners — Godot's headless binary is small enough to fetch in-job, unlike engines that need a licensed self-hosted runner.
 - A `justfile` task runner (`tools/*/justfile`), lint/test/QA tooling, and pre-commit gates.
@@ -44,16 +44,16 @@ This is not a game — it is a **starting point for one**. Clone it, do a projec
 ## Using This Template
 
 1. Clone (or use your forge's "use this template" feature).
-2. Rename the project: update `core/project.godot`'s `config/name`, the `game_template_core`/`libgame_template_core` names in `core/CMakeLists.txt` and `core/game_template_core.gdextension` (or delete `core/src/` if you don't need GDExtension), `core/export_presets.cfg`'s `package/unique_name`/`application/bundle_identifier`, and `.agent/AGENTS.md` §1.
+2. Rename the project: update `game/project.godot`'s `config/name`, the `game_template_core`/`libgame_template_core` names in `game/CMakeLists.txt` and `game/game_template_core.gdextension` (or delete `game/src/` if you don't need GDExtension), `game/export_presets.cfg`'s `package/unique_name`/`application/bundle_identifier`, and `.agent/AGENTS.md` §1.
 3. Open the project in the Godot editor once (`just build::editor`) to confirm it imports and runs.
 4. Replace this README's pitch section and `.agent/AGENTS.md` §1 with your actual game's concept — everything else (tooling, CI, `.agent/` conventions) is meant to be kept as-is.
-5. Decide whether you need `core/src/` (GDExtension) at all — see [`core/BUILD_CPP.md`](core/BUILD_CPP.md) — and delete it if not.
+5. Decide whether you need `game/src/` (GDExtension) at all — see [`game/BUILD_CPP.md`](game/BUILD_CPP.md) — and delete it if not.
 
 ## Repository Layout
 
 ```
 Godot-Game-Template/
-├── core/               # The actual Godot project — scenes/, scripts/, optional src/cpp/, tests/
+├── game/               # The actual Godot project — scenes/, scripts/, optional src/cpp/, tests/
 ├── docs/               # ARCHITECTURE.md, adr/, moon/{ROADMAP,CHANGELOG}.md
 ├── git/                # Repo automation: hooks, board-sync scripts, CODEOWNERS, CONTRIBUTING
 ├── tools/              # just task-runner sub-modules (build, test, validation, dev, docs, ci, helper)
@@ -76,7 +76,7 @@ just check              # full local gate: lint + headless build + tests
 
 ## Export Targets
 
-`core/export_presets.cfg` covers Linux/Windows/macOS desktop plus Android/iOS,
+`game/export_presets.cfg` covers Linux/Windows/macOS desktop plus Android/iOS,
 all via **Godot's built-in exporter** — this template does not wrap the
 Godot core in a hand-maintained native Android/iOS app shell the way
 Project-Mobile-Fortress does. That's a
@@ -84,7 +84,7 @@ deliberate simplification: most new cross-platform Godot projects don't
 need platform-native chrome (custom store/ad SDK integration, native UI)
 on day one, and maintaining two extra build systems (Gradle, Xcode) only
 pays for itself once a project actually needs it. See
-[`core/EXPORT_MOBILE.md`](core/EXPORT_MOBILE.md) for the full tradeoff and
+[`game/EXPORT_MOBILE.md`](game/EXPORT_MOBILE.md) for the full tradeoff and
 how to add the native wrapper shell later if you do need it.
 
 ```bash

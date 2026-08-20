@@ -1,5 +1,5 @@
 # ============================================================
-# Godot-specific ignores live in core/.gitignore (its own repo-relative
+# Godot-specific ignores live in game/.gitignore (its own repo-relative
 # rules — .godot/, build/, exports/). This file covers everything else.
 # ============================================================
 
@@ -31,8 +31,8 @@ Desktop.ini
 *.mobileprovision
 
 # ============================================================
-# Godot export output (core/export_presets.cfg's export_path resolves
-# here — one level up from core/, see tools/build/justfile)
+# Godot export output (game/export_presets.cfg's export_path resolves
+# here — one level up from game/, see tools/build/justfile)
 # ============================================================
 /exports/
 

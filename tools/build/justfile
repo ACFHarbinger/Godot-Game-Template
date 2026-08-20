@@ -13,57 +13,57 @@ godot_bin := env('GODOT_BIN', 'godot4')
 
 # Open the project in the interactive Godot editor
 editor:
-    {{godot_bin}} --editor --path core
+    {{godot_bin}} --editor --path game
 
 # Headless-run the main scene — a fast smoke test that the scene tree,
 # autoloads, and any GDExtension load without errors.
 run:
-    {{godot_bin}} --headless --path core --quit-after 2
+    {{godot_bin}} --headless --path game --quit-after 2
 
 # Headless asset (re-)import — needed on a fresh clone before anything
 # else (editor, export, tests) will find imported resources.
 import:
-    {{godot_bin}} --headless --path core --editor --quit-after 2
+    {{godot_bin}} --headless --path game --editor --quit-after 2
 
-# Build the optional GDExtension (core/src/cpp/) via CMake + Ninja.
-# No-op with a clear message if core/src/ was deleted.
+# Build the optional GDExtension (game/src/cpp/) via CMake + Ninja.
+# No-op with a clear message if game/src/ was deleted.
 cpp:
     #!/usr/bin/env bash
     set -euo pipefail
-    if [ ! -d core/src ]; then
-        echo "core/src/ not present — GDExtension skipped (this template's C++ layer is optional)."
+    if [ ! -d game/src ]; then
+        echo "game/src/ not present — GDExtension skipped (this template's C++ layer is optional)."
         exit 0
     fi
-    cmake -S core -B core/build -DCMAKE_BUILD_TYPE=RelWithDebInfo -G Ninja
-    cmake --build core/build --parallel
+    cmake -S game -B game/build -DCMAKE_BUILD_TYPE=RelWithDebInfo -G Ninja
+    cmake --build game/build --parallel
 
-# --- Exports (core/export_presets.cfg) ---
+# --- Exports (game/export_presets.cfg) ---
 
 # export_presets.cfg's export_path is "../exports/<platform>/..." relative
-# to core/ (the project root Godot resolves paths against) — so the
-# resulting output lands in the repo-root exports/, not core/exports/.
+# to game/ (the project root Godot resolves paths against) — so the
+# resulting output lands in the repo-root exports/, not game/exports/.
 export-linux:
     mkdir -p exports/linux
-    {{godot_bin}} --headless --path core --export-release "Linux" ../exports/linux/game_template.x86_64
+    {{godot_bin}} --headless --path game --export-release "Linux" ../exports/linux/game_template.x86_64
 
 export-windows:
     mkdir -p exports/windows
-    {{godot_bin}} --headless --path core --export-release "Windows Desktop" ../exports/windows/game_template.exe
+    {{godot_bin}} --headless --path game --export-release "Windows Desktop" ../exports/windows/game_template.exe
 
 export-macos:
     mkdir -p exports/macos
-    {{godot_bin}} --headless --path core --export-release "macOS" ../exports/macos/game_template.zip
+    {{godot_bin}} --headless --path game --export-release "macOS" ../exports/macos/game_template.zip
 
 # Requires the Android SDK/NDK + Godot's Android export templates installed.
-# See core/EXPORT_MOBILE.md for the tradeoff vs. a native wrapper app.
+# See game/EXPORT_MOBILE.md for the tradeoff vs. a native wrapper app.
 export-android:
     mkdir -p exports/android
-    {{godot_bin}} --headless --path core --export-release "Android" ../exports/android/game_template.apk
+    {{godot_bin}} --headless --path game --export-release "Android" ../exports/android/game_template.apk
 
-# Requires a macOS host with Xcode — fails on Linux. See core/EXPORT_MOBILE.md.
+# Requires a macOS host with Xcode — fails on Linux. See game/EXPORT_MOBILE.md.
 export-ios:
     mkdir -p exports/ios
-    {{godot_bin}} --headless --path core --export-release "iOS" ../exports/ios/game_template.ipa
+    {{godot_bin}} --headless --path game --export-release "iOS" ../exports/ios/game_template.ipa
 
 # Everything: GDExtension + all desktop exports (mobile exports are opt-in,
 # since they need SDKs most local dev environments won't have installed).

@@ -8,7 +8,7 @@
 # What this image gives you out of the box:
 #   - godot4 (headless export/PCK build), for CI-equivalent local runs
 #   - gdtoolkit (gdformat/gdlint) for GDScript formatting/linting
-#   - clang / clang-format + CMake + Ninja, for the optional core/src/ GDExtension
+#   - clang / clang-format + CMake + Ninja, for the optional game/src/ GDExtension
 #   - git, just, pre-commit, Python
 
 FROM debian:bookworm-slim

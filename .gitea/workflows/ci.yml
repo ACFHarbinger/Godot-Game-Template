@@ -24,10 +24,10 @@ jobs:
       - name: Install gdtoolkit
         run: pip install "gdtoolkit==4.*"
 
-      - name: Check GDScript formatting/lint (core/)
+      - name: Check GDScript formatting/lint (game/)
         run: |
-          gdformat --check core/ || (echo "Run 'just validation::fix' locally." && exit 1)
-          gdlint core/
+          gdformat --check game/ || (echo "Run 'just validation::fix' locally." && exit 1)
+          gdlint game/
 
       - name: Check markdown links
         uses: lycheeverse/lychee-action@v1

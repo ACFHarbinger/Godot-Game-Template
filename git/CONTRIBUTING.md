@@ -39,14 +39,14 @@ just build::editor   # open the project
 
 ## 2. The GDScript/GDExtension Boundary
 
-GDScript is the default for all gameplay logic — readable, hot-reloadable, no compile step. Reach for the optional `core/src/cpp/` GDExtension only for work GDScript genuinely can't keep up with (see `.agent/rules/gdscript_gameplay.md`). Crossing the boundary happens only through `_bind_methods()`-declared methods.
+GDScript is the default for all gameplay logic — readable, hot-reloadable, no compile step. Reach for the optional `game/src/cpp/` GDExtension only for work GDScript genuinely can't keep up with (see `.agent/rules/gdscript_gameplay.md`). Crossing the boundary happens only through `_bind_methods()`-declared methods.
 
 ---
 
 ## 3. Code Style
 
 - GDScript: static typing on everything new, formatted with `gdformat`, linted with `gdlint` — see `.agent/AGENTS.md` §6.1.
-- C++ (if `core/src/` present): `clang-format`, C++20, no exceptions/RTTI across the GDExtension boundary.
+- C++ (if `game/src/` present): `clang-format`, C++20, no exceptions/RTTI across the GDExtension boundary.
 - Run `just validation::gdscript` (and `just validation::cpp` if applicable) before opening a PR.
 
 ---

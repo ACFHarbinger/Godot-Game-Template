@@ -1,7 +1,7 @@
 # tools/test/justfile — GUT (GDScript) and doctest (native C++) suites.
 #
-# GUT is not vendored (see core/tests/README.md) — install it first via
-# `git submodule add https://github.com/bitwes/Gut addons/gut` from core/,
+# GUT is not vendored (see game/tests/README.md) — install it first via
+# `git submodule add https://github.com/bitwes/Gut addons/gut` from game/,
 # or the AssetLib panel in the editor.
 
 set shell := ["bash", "-c"]
@@ -10,29 +10,29 @@ set working-directory := '../..'
 
 godot_bin := env('GODOT_BIN', 'godot4')
 
-# Headless GUT run over core/tests/. Extra args (e.g. `-- --tags=physics`)
+# Headless GUT run over game/tests/. Extra args (e.g. `-- --tags=physics`)
 # are forwarded to gut_cmdln.
 gdscript *ARGS:
     #!/usr/bin/env bash
     set -euo pipefail
-    if [ ! -d core/addons/gut ]; then
-        echo "addons/gut not installed — see core/tests/README.md." >&2
+    if [ ! -d game/addons/gut ]; then
+        echo "addons/gut not installed — see game/tests/README.md." >&2
         exit 1
     fi
-    {{godot_bin}} --headless --path core -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit {{ARGS}}
+    {{godot_bin}} --headless --path game -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit {{ARGS}}
 
-# Native C++ suite (core/tests/native/), only relevant if core/src/ exists.
-# No doctest target is wired into core/CMakeLists.txt yet -- see
-# core/tests/README.md; this recipe compiles/runs the placeholder directly
+# Native C++ suite (game/tests/native/), only relevant if game/src/ exists.
+# No doctest target is wired into game/CMakeLists.txt yet -- see
+# game/tests/README.md; this recipe compiles/runs the placeholder directly
 # until real native logic (and a doctest CMake target) exists.
 cpp:
     #!/usr/bin/env bash
     set -euo pipefail
-    if [ ! -d core/src ]; then
-        echo "core/src/ not present — native test suite skipped."
+    if [ ! -d game/src ]; then
+        echo "game/src/ not present — native test suite skipped."
         exit 0
     fi
-    g++ -std=c++20 -o /tmp/example_node_test core/tests/native/example_node_test.cpp
-    /tmp/example_node_test && echo "core/tests/native: OK"
+    g++ -std=c++20 -o /tmp/example_node_test game/tests/native/example_node_test.cpp
+    /tmp/example_node_test && echo "game/tests/native: OK"
 
 all: gdscript cpp

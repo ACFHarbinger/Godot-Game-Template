@@ -1,6 +1,6 @@
 # Rule: AI Behavior Conventions
 
-**Scope:** Any AI-controlled node's script under `core/scripts/`.
+**Scope:** Any AI-controlled node's script under `game/scripts/`.
 
 ## Enforced
 

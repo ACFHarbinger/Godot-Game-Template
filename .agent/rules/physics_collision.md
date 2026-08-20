@@ -1,6 +1,6 @@
 # Rule: Physics & Collision Conventions
 
-**Scope:** All `RigidBody2D/3D`, `CharacterBody2D/3D`, `Area2D/3D` nodes under `core/scenes/` and `core/scripts/`.
+**Scope:** All `RigidBody2D/3D`, `CharacterBody2D/3D`, `Area2D/3D` nodes under `game/scenes/` and `game/scripts/`.
 
 ## Enforced
 

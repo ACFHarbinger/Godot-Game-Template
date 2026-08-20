@@ -1,6 +1,6 @@
 # Rule: Documentation Conventions
 
-**Scope:** `docs/`, `.agent/`, and `##` doc-comments in `core/`.
+**Scope:** `docs/`, `.agent/`, and `##` doc-comments in `game/`.
 
 ## Enforced
 

@@ -5,7 +5,7 @@
 # Update hooks:  pre-commit autoupdate
 #
 # Gate philosophy (see .agent/AGENTS.md §7 AI Review & Severity Protocol):
-#   - Blocking: gdformat/gdlint, clang-format (if core/src/ exists), check-added-large-files, lychee
+#   - Blocking: gdformat/gdlint, clang-format (if game/src/ exists), check-added-large-files, lychee
 #   - Advisory: ruff (git/ Python automation scripts only — the game itself has no Python)
 
 repos:
@@ -14,9 +14,9 @@ repos:
     rev: v4.6.0
     hooks:
       - id: trailing-whitespace
-        exclude: ^core/(scenes|assets)/
+        exclude: ^game/(scenes|assets)/
       - id: end-of-file-fixer
-        exclude: ^core/(scenes|assets)/
+        exclude: ^game/(scenes|assets)/
       - id: check-yaml
       - id: check-json
       - id: check-merge-conflict
@@ -32,14 +32,14 @@ repos:
       - id: gdlint
       - id: gdformat
 
-  # ── Optional GDExtension C++ (core/src/): clang-format ───────────────────
+  # ── Optional GDExtension C++ (game/src/): clang-format ───────────────────
   - repo: local
     hooks:
       - id: clang-format
-        name: clang-format (core/src/ C++)
+        name: clang-format (game/src/ C++)
         language: system
         entry: bash -c 'clang-format --dry-run --Werror "$@"' --
-        files: ^core/src/.*\.(h|hpp|cpp|cc)$
+        files: ^game/src/.*\.(h|hpp|cpp|cc)$
         pass_filenames: true
 
   # ── Python: ruff (git/ automation scripts only) ───────────────────────────

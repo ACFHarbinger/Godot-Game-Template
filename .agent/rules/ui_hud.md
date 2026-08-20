@@ -1,6 +1,6 @@
 # Rule: UI/HUD Conventions
 
-**Scope:** `Control`-derived nodes under `core/scenes/` and `core/scripts/ui/`.
+**Scope:** `Control`-derived nodes under `game/scenes/` and `game/scripts/ui/`.
 
 ## Enforced
 

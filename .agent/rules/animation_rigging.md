@@ -1,6 +1,6 @@
 # Rule: Animation Conventions
 
-**Scope:** `AnimationPlayer`/`AnimationTree` usage under `core/scenes/`.
+**Scope:** `AnimationPlayer`/`AnimationTree` usage under `game/scenes/`.
 
 ## Enforced
 

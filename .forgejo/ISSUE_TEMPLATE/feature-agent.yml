@@ -22,7 +22,7 @@ body:
         - "Audio"
         - "UI / HUD"
         - "Networking"
-        - "GDExtension (core/src/)"
+        - "GDExtension (game/src/)"
         - "Tooling / CI"
     validations:
       required: true

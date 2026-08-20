@@ -18,4 +18,4 @@ pre-commit:
 
 # Remove engine-regenerated / build directories
 clean:
-    rm -rf core/.godot core/build core/bin/*.so core/bin/*.dll core/bin/*.dylib exports
+    rm -rf game/.godot game/build game/bin/*.so game/bin/*.dll game/bin/*.dylib exports

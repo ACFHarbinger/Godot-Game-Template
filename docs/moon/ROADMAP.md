@@ -20,7 +20,7 @@ Prove core movement/collision/AI logic on placeholder `ColorRect`/primitive scen
 
 | # | Item | Status | Effort | Rule/Workflow Link |
 | --- | --- | --- | --- | --- |
-| 0.1 | Placeholder scene with basic movement (`CharacterBody2D`/`3D`) | 🔄 `core/scenes/main_menu.tscn` + `GameSession` autoload scaffolded — no real gameplay scene yet | ~2d | [gdscript_gameplay.md](../../.agent/rules/gdscript_gameplay.md) |
+| 0.1 | Placeholder scene with basic movement (`CharacterBody2D`/`3D`) | 🔄 `game/scenes/main_menu.tscn` + `GameSession` autoload scaffolded — no real gameplay scene yet | ~2d | [gdscript_gameplay.md](../../.agent/rules/gdscript_gameplay.md) |
 | 0.2 | Collision layer/mask taxonomy defined | ⬜ Not started | ~1d | [physics_collision.md](../../.agent/rules/physics_collision.md) |
 | 0.3 | Debug visualization for core interactions | ⬜ Not started | ~1d | — |
 | 0.4 | Validate the prototype runs stably headlessly over an extended period | ⬜ Not started — blocked on 0.1–0.3 | ~1d | [testing_qa.md](../../.agent/rules/testing_qa.md) |
@@ -50,7 +50,7 @@ Prove core movement/collision/AI logic on placeholder `ColorRect`/primitive scen
 | 2.2 | Core rules engine / state machine | ~2w | [gdscript_gameplay.md](../../.agent/rules/gdscript_gameplay.md) |
 | 2.3 | Save/load and persistence design spike | ~1w | — |
 | 2.4 | Multiplayer design spike (if the game needs it) | [Research] | [networking_multiplayer.md](../../.agent/rules/networking_multiplayer.md) |
-| 2.5 | Decide GDExtension scope: keep the example, extend it, or delete `core/src/` entirely | ~1d | [gdscript_gameplay.md](../../.agent/rules/gdscript_gameplay.md) |
+| 2.5 | Decide GDExtension scope: keep the example, extend it, or delete `game/src/` entirely | ~1d | [gdscript_gameplay.md](../../.agent/rules/gdscript_gameplay.md) |
 
 ---
 
@@ -74,7 +74,7 @@ Prove core movement/collision/AI logic on placeholder `ColorRect`/primitive scen
 | # | Item | Effort | Rule/Workflow Link |
 | --- | --- | --- | --- |
 | 4.1 | Progression/meta systems | [Long-term] | — |
-| 4.2 | Android export validated on a real device (see `core/EXPORT_MOBILE.md`) | ~1w | — |
+| 4.2 | Android export validated on a real device (see `game/EXPORT_MOBILE.md`) | ~1w | — |
 | 4.3 | iOS export validated on a real device (requires macOS host) | ~1w | — |
 | 4.4 | Automated QA / adversarial headless testing | ~2w | [testing_qa.md](../../.agent/rules/testing_qa.md) |
 
@@ -85,7 +85,7 @@ Prove core movement/collision/AI logic on placeholder `ColorRect`/primitive scen
 | # | Item | Effort | Rule/Workflow Link |
 | --- | --- | --- | --- |
 | 5.1 | Full multiplayer with server-authoritative reconciliation | [Long-term] | [networking_multiplayer.md](../../.agent/rules/networking_multiplayer.md) |
-| 5.2 | Revisit native Android/iOS wrapper-app approach if platform-native chrome becomes necessary (see `core/EXPORT_MOBILE.md`) | [Research] | — |
+| 5.2 | Revisit native Android/iOS wrapper-app approach if platform-native chrome becomes necessary (see `game/EXPORT_MOBILE.md`) | [Research] | — |
 
 ---
 

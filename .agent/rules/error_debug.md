@@ -1,6 +1,6 @@
 # Rule: Debugging Conventions
 
-**Scope:** Diagnosing failures in `core/` (GDScript runtime errors, physics glitches, GDExtension crashes).
+**Scope:** Diagnosing failures in `game/` (GDScript runtime errors, physics glitches, GDExtension crashes).
 
 ## Enforced
 

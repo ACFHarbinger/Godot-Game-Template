@@ -9,7 +9,7 @@ This template produces a machine-parsable issue. Every field below is consumed v
 * \[ \] Audio
 * \[ \] UI / HUD
 * \[ \] Networking
-* \[ \] GDExtension (core/src/)
+* \[ \] GDExtension (game/src/)
 * \[ \] Tooling / CI
 
 ### **Priority**

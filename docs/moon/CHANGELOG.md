@@ -8,9 +8,9 @@
 
 Template scaffolding established:
 
-- `core/` — minimal Godot 4.3 project (`project.godot`, `main_menu.tscn` + `main_menu.gd`, `game_session.gd` autoload), proving the scene tree/autoload/export pipeline works end to end.
-- `core/src/cpp/` — optional GDExtension example (`ExampleNode.ping()`) via CMake `FetchContent` of `godot-cpp`; deletable if a project never needs native code.
-- `core/export_presets.cfg` — Linux/Windows/macOS/Android/iOS export target shapes, using Godot's built-in exporter rather than a hand-maintained native app shell (see `core/EXPORT_MOBILE.md` for the tradeoff vs. Project-Mobile-Fortress's `android/`/`ios/` wrapper approach).
+- `game/` — minimal Godot 4.3 project (`project.godot`, `main_menu.tscn` + `main_menu.gd`, `game_session.gd` autoload), proving the scene tree/autoload/export pipeline works end to end.
+- `game/src/cpp/` — optional GDExtension example (`ExampleNode.ping()`) via CMake `FetchContent` of `godot-cpp`; deletable if a project never needs native code.
+- `game/export_presets.cfg` — Linux/Windows/macOS/Android/iOS export target shapes, using Godot's built-in exporter rather than a hand-maintained native app shell (see `game/EXPORT_MOBILE.md` for the tradeoff vs. Project-Mobile-Fortress's `android/`/`ios/` wrapper approach).
 - `.agent/` — AI-assistant instructions (AGENTS.md, prompts, rules, workflows, skills, cross-agent chat delegation) adapted from Unreal-Game-Template's structure to Godot/GDScript/GDExtension conventions.
 - `git/` — repo-automation dir (ProjectV2 board-sync scripts, git hooks, CODEOWNERS, CONTRIBUTING).
 - `.devcontainer/` — Godot headless binary + gdtoolkit + optional C++ toolchain, no licensed-engine dependency (unlike the Unreal-Engine-based siblings).

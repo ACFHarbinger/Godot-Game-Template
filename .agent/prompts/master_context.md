@@ -10,7 +10,7 @@ Before answering any future requests, strictly ingest the following project gove
 
 1. Tech Stack: Godot 4.3+, GDScript for all gameplay-critical logic; GDExtension (C++) only for work GDScript genuinely can't keep up with — optional, not required.
 
-2. Architectural Boundaries: `core/scripts/{autoload, ui, gameplay, data}` — strict separation, see AGENTS.md §3.
+2. Architectural Boundaries: `game/scripts/{autoload, ui, gameplay, data}` — strict separation, see AGENTS.md §3.
 
 3. Critical Constraints:
    - Gameplay/rules subsystems hold state and emit signals rather than mutating other nodes' state directly, unless the design explicitly calls for immediate action.

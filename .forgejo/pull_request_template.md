@@ -11,7 +11,7 @@ Closes #
 - [ ] Audio
 - [ ] UI / HUD
 - [ ] Networking
-- [ ] GDExtension (core/src/)
+- [ ] GDExtension (game/src/)
 - [ ] Tooling / CI
 
 ### Priority
@@ -32,7 +32,7 @@ Closes #
 <!-- Bulleted checklist of how this was verified. Reference the specific just recipes run. -->
 - [ ] `just validation::gdscript`
 - [ ] `just test::gdscript` (or a tag-filtered subset: `--tags=physics` / `ai` / `gameplay`)
-- [ ] `just test::cpp` (if `core/src/` was touched)
+- [ ] `just test::cpp` (if `game/src/` was touched)
 
 ### Agent Declaration
 <!-- Filled by the authoring agent. Leave "manual" if a human wrote this PR. -->
